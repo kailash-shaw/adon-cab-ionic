@@ -1,0 +1,185 @@
+<ion-content style="overflow-x:hidden">
+  <div class="container-fluid ">
+    <div class="row ">
+      <div class="col mt-2 mx-2 border-bottom-1">
+        <div class="img mb-2">
+          <img class="img-fluid logo " src="../../assets/images/logo-black.png" alt="">
+
+        </div>
+        <div class="d-flex justify-content-start mx-2 my-2">
+          <div class="img">
+            <img src="../../assets/images/{{ type }}.png" alt="" class="img-fluid">
+          </div>
+          <div class=" mt-1 mx-4">
+            <h3 class="twenty-two my-0">I run <span class="yellow-text text-capitalize">{{ type }}</span></h3>
+            <p class="mt-1 text-muted">+91 {{ mobile }}</p>
+          </div>
+        </div>
+
+
+
+      </div>
+      <!-- col -->
+
+    </div>
+  </div>
+
+  <div class="container yellow-background  py-4 m-0">
+
+    <div class="row content-mt py-2 m-0">
+      <div class="col">
+
+        <h3 class="text-center twenty">Register Yourself</h3>
+        <ion-label color="{{ loginErr.color }}" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+        <!-- form -->
+        <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+          <div class="mb-4">
+            <input type="text" class=" form-control rounded-pill p-2 px-3 mt-4" id="name"
+              placeholder="Enter your first name" formControlName="first_name">
+
+            <div class="validation-errors mt-3 ion-text-left">
+              <ng-container *ngFor="let validation of validationMessages.first_name">
+                <div class="error-message" *ngIf="validationsForm.get('first_name').hasError(validation.type) &&
+                  (validationsForm.get('first_name').dirty ||
+              validationsForm.get('first_name').touched)">
+
+                  <label> {{ validation.message }}</label>
+                </div>
+              </ng-container>
+
+              <!-- <div *ngIf="locaCd.errors?.pattern">
+                <div *ngIf="emptyRegExp.exec(locaCd?.value)"> Blank is unacceptable.</div>
+                <div *ngIf="letterNumberRegExp.exec(locaCd?.value))">Must be filled by a~z,A~Z or number.</div>
+              </div> -->
+            </div>
+
+
+            <input type="text" class=" form-control rounded-pill p-2 px-3 mt-4" id="name"
+              placeholder="Enter your last name" formControlName="last_name" pattern="[A-Za-z0-9]+">
+
+            <div class="validation-errors mt-3 ion-text-left">
+              <ng-container *ngFor="let validation of validationMessages.last_name">
+                <div class="error-message" *ngIf="validationsForm.get('last_name').hasError(validation.type) &&
+                  (validationsForm.get('last_name').dirty ||
+              validationsForm.get('last_name').touched)">
+
+                  <label> {{ validation.message }}</label>
+                </div>
+              </ng-container>
+            </div>
+
+            <input type="text" class=" form-control rounded-pill p-2 px-3 mt-4" id="location" placeholder="area"
+              formControlName="address">
+
+            <div class="validation-errors mt-3 ion-text-left">
+              <ng-container *ngFor="let validation of validationMessages.address">
+                <div class="error-message" *ngIf="validationsForm.get('address').hasError(validation.type) &&
+                  (validationsForm.get('address').dirty ||
+              validationsForm.get('address').touched)">
+
+                  <label> {{ validation.message }}</label>
+                </div>
+              </ng-container>
+            </div>
+
+
+
+
+            <select class=" form-control rounded-pill p-2 px-3 mt-4" id="district" placeholder="district"
+              formControlName="district" name="district" id="district" required>
+
+              <option value="Alipurduar">Alipurduar</option>
+              <option value="Bankura">Bankura</option>
+              <option value="Birbhum">Birbhum</option>
+              <option value="Cooch Behar">Cooch Behar</option>
+              <option value="Dakshin Dinajpur">Dakshin Dinajpur</option>
+              <option value="Darjeeling">Darjeeling</option>
+              <option value="Hooghly">Hooghly</option>
+              <option value="Howrah">Howrah</option>
+              <option value="Jalpaiguri">Jalpaiguri</option>
+              <option value="Jhargram">Jhargram</option>
+              <option value="Kalimpong">Kalimpong</option>
+              <option value="Kolkata">Kolkata</option>
+              <option value="Maldah">Maldah</option>
+              <option value="Murshidabad">Murshidabad</option>
+              <option value="Nadia">Nadia</option>
+              <option value="North 24 Parganas">North 24 Parganas</option>
+              <option value="Paschim Medinipur">Paschim Medinipur</option>
+              <option value="Paschim Bardhaman">Paschim Bardhaman</option>
+              <option value="Purba Bardhaman">Purba Bardhaman</option>
+              <option value="Purba Medinipur">Purba Medinipur</option>
+              <option value="Purulia">Purulia</option>
+              <option value="South 24 Parganas">South 24 Parganas</option>
+              <option value="Uttar Dinajpur">Uttar Dinajpur</option>
+            </select>
+
+            <div class="validation-errors mt-3 ion-text-left">
+              <ng-container *ngFor="let validation of validationMessages.district">
+                <div class="error-message" *ngIf="validationsForm.get('district').hasError(validation.type) &&
+                  (validationsForm.get('district').dirty ||
+              validationsForm.get('district').touched)">
+
+                  <label> {{ validation.message }}</label>
+                </div>
+              </ng-container>
+            </div>
+
+
+            <input type="number" class=" form-control rounded-pill p-2 px-3 mt-4" id="pincode" placeholder="pincode"
+              formControlName="pincode">
+
+            <div class="validation-errors mt-3 ion-text-left">
+              <ng-container *ngFor="let validation of validationMessages.pincode">
+                <div class="error-message" *ngIf="validationsForm.get('pincode').hasError(validation.type) &&
+                  (validationsForm.get('pincode').dirty ||
+              validationsForm.get('pincode').touched)">
+                  <!-- <ion-icon name="information-circle-outline" color="dark"></ion-icon> -->
+                  <label> {{ validation.message }}</label>
+                </div>
+              </ng-container>
+            </div>
+
+            <!-- <div class="form-under-text d-flex justify-content-end mx-2 my-0">
+
+              <p class="my-2 "> <a href="#" class="text-decoration-none text-dark"> change location</a> </p>
+
+            </div> -->
+            <input type="number" class=" form-control rounded-pill p-2 px-3 mt-2" id="number"
+              placeholder="Number of {{ type }} I have" formControlName="vehicle_number" [attr.disabled]="disabled?
+              '' : null">
+
+            <div class="validation-errors mt-3 ion-text-left">
+              <ng-container *ngFor="let validation of validationMessages.vehicle_number">
+                <div class="error-message" *ngIf="validationsForm.get('vehicle_number').hasError(validation.type) &&
+                  (validationsForm.get('vehicle_number').dirty ||
+              validationsForm.get('vehicle_number').touched)">
+
+                  <label> {{ validation.message }}</label>
+                </div>
+              </ng-container>
+            </div>
+            <input type="{{ disabled?'text':'hidden' }}" class=" form-control rounded-pill p-2 px-3 mt-2" id="number"
+              placeholder="license_no" formControlName="license_no">
+
+            <div class="validation-errors mt-3 ion-text-left">
+              <ng-container *ngFor="let validation of validationMessages.license_no">
+                <div class="error-message" *ngIf="validationsForm.get('license_no').hasError(validation.type) &&
+                  (validationsForm.get('license_no').dirty ||
+              validationsForm.get('license_no').touched)">
+
+                  <label> {{ validation.message }}</label>
+                </div>
+              </ng-container>
+            </div>
+
+          </div>
+          <div class="d-grid gap-2 mt-4 text-center">
+            <button type="submit" class=" mt-4 btn btn-dark text-white text-uppercase fw-bold rounded-pill p-2"
+              [disabled]="!validationsForm.valid">Submit</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

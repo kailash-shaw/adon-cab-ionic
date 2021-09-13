@@ -1,0 +1,55 @@
+<ion-content style="overflow-x:hidden">
+  <div class="container-fluid mt-4">
+    <div class="row mt-4">
+      <div class="col mb-4 mx-2 text-center">
+        <img class="img-fluid logo" src="../../assets/images/logo 1.png" alt="">
+        <p class=" text-uppercase big-heading my-4  mb-4">Add your vehicle</p>
+        <p class=" text-uppercase big-heading my-4  mb-4">and earn</p>
+        <p class="text-white  twenty text-center"> Sign In</p>
+
+
+        <!-- form -->
+        <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+          <div class="mb-0">
+            <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+            <input type="text" name="mobile" formControlName="mobile" max="10"
+              class=" form-control rounded-pill mt-3  px-3" id="number" placeholder="Enter Your Mobile Number" />
+          </div>
+
+          <div class="validation-errors mt-3 ion-text-left">
+            <ng-container *ngFor="let validation of validationMessages.mobile">
+              <div class="error-message" *ngIf="validationsForm.get('mobile').hasError(validation.type) && (validationsForm.get('mobile').dirty ||
+              validationsForm.get('mobile').touched)">
+                <!-- <ion-icon name="information-circle-outline" color="dark"></ion-icon> -->
+                <label> {{ validation.message }}</label>
+              </div>
+            </ng-container>
+          </div>
+
+          <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn btn-dark text-white text-uppercase fw-bold rounded-pill p-2 mt-3"
+              [disabled]="!validationsForm.valid">Submit</button>
+          </div>
+        </form>
+
+        <div>
+
+        </div>
+      </div>
+      <!-- col -->
+
+    </div>
+  </div>
+
+  <div class="container   p-0 m-0">
+
+    <div class="row p-0 m-0">
+      <div class="col-2"></div>
+      <div class="col-10  px-0 mx-0">
+        <img class="img-fluid float-end w-100  p-0 m-0" src="../../assets/images/driver 3.png" alt="">
+
+      </div>
+    </div>
+  </div>
+
+</ion-content>

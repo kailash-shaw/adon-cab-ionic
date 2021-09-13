@@ -1,0 +1,187 @@
+<ion-content style="overflow-x:hidden">
+
+  <div class="container-fluid ">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  shadow-sm fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#"><img src="../../assets/images/logo-black.png" alt="" class="img-fluid"></a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse  bg-dark " id="navbarNavAltMarkup">
+          <div class="navbar-nav bg-dark text-white">
+            <a class="nav-link px-4 py-3 active yellow-background  text-white" aria-current="page">
+              <div class="d-flex justify-content-between">
+
+
+                <div class="d-flex justify-content-start mt-1">
+                  <div class="img">
+                    <img src="{{ ( userInfo.profile ) ? userInfo.profile :'../../assets/images/noimag-sm.jpg' }}" alt=""
+                      class="img-fluid">
+                  </div>
+                  <div class=" mt-3 mx-3 text-dark">
+                    <h3 class="eighteen my-0 py-0">Ratan Sen</h3>
+                    <p class="mb-0 fifteen text-muted">+91 98765 43210</p>
+
+                  </div>
+                </div>
+
+                <div class="align-items-end " data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+
+                  <button type="button" class="rounded-circle btn-dark px-2 p-2 " aria-label="Close"><i
+                      class="fas fa-times"></i></button>
+                </div>
+              </div>
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/view-profile">
+              My Profile
+            </a>
+
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/congratulations">
+              My Earning
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " href="/jobs">
+              My Jobs
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/task-list">
+              Task List
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " href="#">
+              Campaign History
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+              href="#" tabindex="-1" aria-disabled="true">
+              My Account
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+              href="#" tabindex="-1" aria-disabled="true">
+              Help
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+              href="#" tabindex="-1" aria-disabled="true">
+              Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+
+
+    <div class="row ">
+      <div class="col mt-2 mx-2 my-3 ">
+
+
+        <!----:- profile section -:----->
+        <div class="d-flex justify-content-start mx-2 mt-1">
+          <div class="img">
+            <img src="{{ ( userInfo.profile ) ? userInfo.profile :'../../assets/images/noimag-sm.jpg' }}" alt=""
+              class="img-fluid">
+          </div>
+          <div class=" mx-4 mb-2">
+            <p class="yellow-text eighteen py-0 my-0">Welcome!</p>
+            <h3 class="twenty-two my-0 py-0">{{ userInfo.first_name }} {{ userInfo.last_name }}</h3>
+            <p class="mb-0 fifteen text-muted">+91 {{ userInfo.phone }}</p>
+
+          </div>
+        </div>
+
+        <!----:- No job found section -:----->
+        <div class="text-center" *ngIf="jobsData.length==0">
+          <br>
+          <br>
+          <br>
+          <h2>
+            <span class="twenty-two yellow-text">Wait for the Campaign.
+            </span> <br>
+            No jobs assigned yet.
+          </h2>
+        </div>
+
+
+        <!----:-Job list section -:----->
+        <div class="card shadow py-0 my-2 mx-0" *ngFor="let camp of jobsData; let i = index">
+          <div class="card-body py-0">
+
+            <h3 class="fifteen fw-bold pt-2">{{ camp.name }}</h3>
+
+            <div class="d-flex justify-content-between">
+              <div class="left">
+                <h3 class="ten text-uppercase"><span class="text-muted">Start on: </span>
+                  {{ camp.start_date | date:'d MMM , y' }}</h3>
+                <h3 class="ten text-uppercase"><span class="text-muted">File Upload Duration: </span>
+                  {{ camp.upload_interval }} {{( camp.upload_interval>1)?'Days':'Day' }}
+                </h3>
+                <h3 class="ten  text-uppercase mt-3 py-0"><span class="text-muted">Earned</span></h3>
+                <h2 class="text-success fifteen my-0">Rs : {{ camp.amount }}</h2>
+              </div>
+              <div class="right">
+                <h3 class="ten text-uppercase"><span class="text-muted">Ends on: </span>
+                  {{ camp.end_date | date:'d MMM , y' }}</h3>
+                <h3 class="ten text-uppercase">
+                  <span class="text-muted">Status: </span>
+                  <span class="badge bg-success px-2 py-2 rounded-pill"> {{ camp.camp_interval_day }} Days</span>
+                </h3>
+                <a class="" (click)="rootRedirection(camp.id)">
+                  <p class="ten badge yellow-background mt-2 text-uppercase  rounded-pill p-2 text-dark">
+                    <!-- View Photos -->
+                    View Photos
+                    <!-- <ion-button type="submit" (click)="rootRedirection(p.job_type)" routerDirection="root">
+                      View Photos
+                    </ion-button> -->
+                  </p>
+                </a>
+
+              </div>
+            </div>
+
+
+
+
+          </div>
+
+        </div>
+
+
+      </div>
+      <!-- col -->
+
+    </div>
+  </div>
+
+
+
+
+  <!-- <div class="mainframe2">
+    <div class="roundtop">
+      <div class="passwordform">
+        <div class="buttonwrap">
+          <ion-item *ngFor="let p of jobsData; let i = index">
+
+            <ion-button type="submit" (click)="rootRedirection(p.job_type)" routerDirection="root">
+              {{ p.job_type }} ({{ p.catcount }})
+            </ion-button>
+          </ion-item>
+
+          <ion-button type="submit" *ngIf="jobsData.length==0">No task found</ion-button>
+        </div>
+        <div class="apphold"><img src="../../assets/login/applogo.svg" alt="" /></div>
+      </div>
+    </div>
+  </div> -->
+
+
+  <!-- Custom Refresher Content -->
+  <ion-refresher slot="fixed" (ionRefresh)="ionRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-dropdown" pullingText="Pull to refresh" refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+
+</ion-content>

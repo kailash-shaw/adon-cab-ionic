@@ -1,0 +1,345 @@
+<ion-content style="overflow-x:hidden">
+
+
+
+
+  <div class="container-fluid ">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  shadow-sm fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#"><img src="../../assets/images/logo-black.png" alt="" class="img-fluid"></a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse  bg-dark " id="navbarNavAltMarkup">
+          <div class="navbar-nav bg-dark text-white">
+            <a class="nav-link px-4 py-3 active yellow-background  text-white" aria-current="page">
+              <div class="d-flex justify-content-between">
+
+
+                <div class="d-flex justify-content-start mt-1">
+                  <div class="img">
+                    <img src="{{ ( userInfo.profile ) ? userInfo.profile :'../../assets/images/noimag-sm.jpg' }}" alt=""
+                      class="img-fluid">
+                  </div>
+                  <div class=" mt-3 mx-3 text-dark">
+                    <h3 class="eighteen my-0 py-0">{{ userInfo.first_name }} {{ userInfo.last_name }}</h3>
+                    <p class="mb-0 fifteen text-muted">+91 {{ userInfo.phone }}</p>
+
+                  </div>
+                </div>
+
+                <div class="align-items-end " data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+
+                  <!-- <button type="button" class="rounded-circle btn-dark px-2 p-2 " aria-label="Close"><i
+                      class="fas fa-times"></i></button> -->
+
+                  <button type="button" class="p-0 bg-transparent" aria-label="Close">
+                    <!-- <i class="fas fa-times"></i> -->
+
+                    <img src="../../assets/cross.png" alt="" />
+
+                  </button>
+
+                </div>
+              </div>
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/view-profile">
+              My Profile
+            </a>
+
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/earning">
+              My Earning
+            </a>
+
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/task-list">
+              Campaign List
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/work-history">
+              Campaign History
+            </a>
+
+            <!-- <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+            href="/help" tabindex="-1" aria-disabled="true">
+            Help
+          </a>
+          <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+            href="/about-us" tabindex="-1" aria-disabled="true">
+            About Us
+          </a> -->
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+              href="/logout" tabindex="-1" aria-disabled="true">
+              Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+
+
+    <div class="row content-mt">
+
+      <div class="col mt-2 mx-2 my-3 ">
+
+
+        <!----:- profile section -:----->
+        <div class="d-flex justify-content-start mx-2 mt-1 mb-2">
+          <div class="img">
+            <img src="{{ ( userInfo.profile ) ? userInfo.profile :'../../assets/images/noimag-sm.jpg' }}" alt=""
+              class="img-fluid">
+          </div>
+          <div class=" mx-4 mb-2">
+            <!-- <p class="yellow-text eighteen py-0 my-0">Campaign History</p> -->
+            <h3 class="twenty-two my-0 py-0">{{ userInfo.first_name }} {{ userInfo.last_name }}</h3>
+            <p class="mb-0 fifteen text-muted">+91 {{ userInfo.phone }}</p>
+
+          </div>
+        </div>
+
+
+        <!----:-Job list section -:----->
+        <ion-row>
+          <ion-col size="12">
+            <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+            <div class="searchbox mt-2">
+              <ion-searchbar mode="md" style="padding: 0px  !important;" type="text" placeholder="Search task"
+                (ionChange)="getItems($event)" spellcheck="true" debounce="500">
+              </ion-searchbar>
+
+
+
+              <!-- <div class="searchimg" mat-raised-button (click)="filterDate()"><img src="../../assets/date_filter.svg"
+                  alt="" />
+              </div> -->
+
+            </div>
+
+
+          </ion-col>
+        </ion-row>
+
+        <!----:- No job found section -:----->
+        <div class="text-center" *ngIf="fromDate && toDate">
+
+          <!-- <br> -->
+          <div class="heading clear_heading">
+            <p col="12">Showing result</p>
+
+            <ion-label color="success">
+              <!-- {{fromDate | date: 'dd/MM/yyyy'}} -->
+              {{fromDate}}
+            </ion-label>
+            to
+            <ion-label color="success">
+              <!-- {{toDate | date: 'dd/MM/yyyy'}} -->
+              {{toDate}}
+            </ion-label>
+
+            <ion-label (click)="resetFilter()" expand="block" fill="fixed" shape="round" class="reset_btn">
+              Clear Filter
+            </ion-label>
+          </div>
+
+          <div class="heading" *ngIf="!fromDate && !toDate">
+            <ion-label color="success"></ion-label>
+          </div>
+
+        </div>
+
+
+
+        <div class="card shadow py-0 my-2 mx-0" *ngFor="let camp of jobsData; let i = index">
+          <div class="card-body py-0">
+
+            <h3 class="fifteen fw-bold pt-2">{{ camp.name }}</h3>
+
+            <div class="d-flex justify-content-between">
+              <div class="left">
+                <h3 class="ten text-uppercase"><span class="text-muted">Start on: </span>
+                  {{ camp.start_date | date:'d MMM , y' }}</h3>
+                <h3 class="ten text-uppercase"><span class="text-muted">File Upload Duration: </span>
+                  {{ camp.upload_interval }} {{( camp.upload_interval>1)?'Days':'Day' }}
+                </h3>
+                <h3 class="ten  text-uppercase mt-3 py-0"><span class="text-muted">Earned</span></h3>
+                <h2 class="text-success fifteen my-0">Rs : {{ camp.amount }}</h2>
+              </div>
+              <div class="right">
+                <h3 class="ten text-uppercase"><span class="text-muted">Ends on: </span>
+                  {{ camp.end_date | date:'d MMM , y' }}</h3>
+                <h3 class="ten text-uppercase">
+                  <span class="text-muted">Status: </span>
+                  <span class="badge bg-success px-2 py-2 rounded-pill"> {{ camp.camp_interval_day }} Days</span>
+                </h3>
+                <a class="" (click)="rootRedirection(camp.id)">
+                  <p class="ten badge yellow-background mt-2 text-uppercase  rounded-pill p-2 text-dark">
+                    <!-- View Photos -->
+                    View Photos
+                    <!-- <ion-button type="submit" (click)="rootRedirection(p.job_type)" routerDirection="root">
+                      View Photos
+                    </ion-button> -->
+                  </p>
+                </a>
+
+              </div>
+            </div>
+
+
+
+
+          </div>
+
+        </div>
+
+
+      </div>
+      <!-- col -->
+
+    </div>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <div class="mainframe2">
+
+
+
+
+    <div class="passwordform">
+
+
+      <div class="taskbox1" *ngIf="isItemAvailable">
+
+        <!-- <div *ngIf="isItemAvailable"> -->
+        <div class="tasktop1">
+
+          <div class="tasktitle" style="width: 100%; text-align: center;   font-family:  'Poppins', sans-serif; color:
+            #6d6e71; font-size: 15px;">
+            <p> <img src="../../assets/nodata.png" width="50px" height="50px" /></p> Sorry!
+            No data found.
+          </div>
+          <div class="taskback">
+            <!-- <img src="../../assets/task-list/Frame 9.svg" alt="" /> -->
+          </div>
+        </div>
+        <div class="tasktopbottom">
+          <div class="taskdelete">
+            <!-- <img src="../../assets/task-list/Vector.png" alt="" /> -->
+          </div>
+          <div class="taskaddr"></div>
+        </div>
+        <!-- </div> -->
+
+
+        <div class="clear"></div>
+      </div>
+
+    </div>
+
+
+
+  </div>
+
+
+
+
+  <!--comment -->
+  <div #myModal id="myModal" class="modal">
+    <!-- Modal content -->
+    <div class="modal-content comment">
+      <!--<span class="close" (click)="closeModel()">&times;</span>-->
+      <h3>From</h3>
+      <ion-item (click)="openCalendar('fromDate')">
+        <!-- <ion-datetime displayFormat="DD/MM/YYYY" value="fromDate | date: 'dd/MM/yyyy'" placeholder="Select Date"
+          [(ngModel)]="fromDate" required>
+        </ion-datetime> -->
+        <ion-input type="text" placeholder="Awesome Input" value="fromDate" placeholder="Select Date"
+          [(ngModel)]="fromDate" required></ion-input>
+        <ion-icon slot="end" name="calendar-outline"></ion-icon>
+
+      </ion-item>
+
+      <p></p>
+
+      <h3>To</h3>
+      <ion-item (click)="openCalendar('toDate')">
+
+        <!-- <ion-datetime displayFormat="DD/MM/YYYY" value="toDate | date: 'dd/MM/yyyy'" placeholder="Select Date"
+          [(ngModel)]="toDate" required></ion-datetime> -->
+
+        <ion-input type="text" placeholder="Awesome Input" value="toDate" placeholder="Select Date" [(ngModel)]="toDate"
+          required>
+        </ion-input>
+        <ion-icon slot="end" name="calendar-outline"></ion-icon>
+      </ion-item>
+
+
+
+
+
+
+      <ion-label *ngIf="date_err" color="danger" style="position: relative;top: 9px;left: 5px;">{{ date_msg }}
+      </ion-label>
+      <!-- <ion-textarea rows="7" cols="20" placeholder="Add your comment here" [(ngModel)]="comments"></ion-textarea> -->
+      <div class="action-btn">
+        <ion-icon color="danger" name="close-circle-outline" (click)="closeModel()"></ion-icon>
+        <ion-icon color="primary" name="checkmark-circle-outline" class="ion-float-right"
+          (click)="dateAdded(fromDate,toDate)">
+        </ion-icon>
+      </div>
+    </div>
+  </div>
+  <!-- end comment -->
+
+
+  <!-- Custom Refresher Content -->
+  <ion-refresher slot="fixed" (ionRefresh)="ionRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-dropdown" pullingText="Pull to refresh" refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+
+</ion-content>

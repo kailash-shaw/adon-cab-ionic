@@ -1,0 +1,56 @@
+<ion-app>
+  <ion-split-pane contentId="main-content">
+    <ion-menu contentId="main-content" menuId="authenticated" side="start" max-edge-start="40" swipe-gesture="true"
+      type="overlay">
+      <ion-content>
+        <ion-list id="inbox-list">
+          <ion-row>
+            <ion-col size="3">
+              <ion-list-header>
+
+                <img src="{{ userImage }}" />
+
+              </ion-list-header>
+            </ion-col>
+            <ion-col size="6">
+              <ion-note id="profile_name">{{ userName }}</ion-note>
+            </ion-col>
+          </ion-row>
+
+
+          <ion-menu-toggle auto-hide="true" *ngFor="let p of appPages; let i = index">
+
+            <ion-item (click)="rootRedirection(p.url,i)" routerDirection="root" [routerLink]="[p.url]" detail="false"
+              [class.selected]="selectedIndex == i">
+              <ion-label>{{ p.title }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+          <ion-item appLogOut>
+
+            <ion-label>Logout</ion-label>
+          </ion-item>
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+
+    <ion-menu contentId="main-content" menuId="unauthenticated" type="overlay" side="start" max-edge-start="40"
+      swipe-gesture="true" type="overlay">
+      <ion-content>
+        <ion-list id="labels-list">
+
+          <ion-menu-toggle auto-hide="true" *ngFor="let p of unAuthorizePages; let i = index">
+
+            <ion-item (click)="rootRedirection(p.url,i)" routerDirection="root" [routerLink]="[p.url]" detail="false"
+              [class.selected]="selectedIndex == i">
+              <ion-label>{{ p.title }}</ion-label>
+            </ion-item>
+          </ion-menu-toggle>
+        </ion-list>
+      </ion-content>
+    </ion-menu>
+
+    <ion-router-outlet id="main-content"></ion-router-outlet>
+  </ion-split-pane>
+
+
+</ion-app>

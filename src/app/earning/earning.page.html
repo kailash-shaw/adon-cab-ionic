@@ -1,0 +1,184 @@
+<ion-content style="overflow-x:hidden">
+  <div class="container-fluid ">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  shadow-sm fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#"><img src="../../assets/images/logo-black.png" alt="" class="img-fluid"></a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse  bg-dark " id="navbarNavAltMarkup">
+          <div class="navbar-nav bg-dark text-white">
+            <a class="nav-link px-4 py-3 active yellow-background  text-white" aria-current="page">
+              <div class="d-flex justify-content-between">
+
+
+                <div class="d-flex justify-content-start mt-1">
+                  <div class="img">
+                    <img src="{{ ( userInfo.profile ) ? userInfo.profile :'../../assets/images/noimag-sm.jpg' }}" alt=""
+                      class="img-fluid">
+                  </div>
+                  <div class=" mt-3 mx-3 text-dark">
+                    <h3 class="eighteen my-0 py-0">{{ userInfo.first_name }} {{ userInfo.last_name }}</h3>
+                    <p class="mb-0 fifteen text-muted">+91 {{ userInfo.phone }}</p>
+
+                  </div>
+                </div>
+
+                <div class="align-items-end " data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+
+                  <!-- <button type="button" class="rounded-circle btn-dark px-2 p-2 " aria-label="Close"><i
+                      class="fas fa-times"></i></button> -->
+
+                  <button type="button" class="p-0 bg-transparent" aria-label="Close">
+                    <!-- <i class="fas fa-times"></i> -->
+
+                    <img src="../../assets/cross.png" alt="" />
+
+                  </button>
+                </div>
+              </div>
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/view-profile">
+              My Profile
+            </a>
+
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/earning">
+              My Earning
+            </a>
+
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/task-list">
+              Campaign List
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/work-history">
+              Campaign History
+            </a>
+
+            <!-- <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+            href="/help" tabindex="-1" aria-disabled="true">
+            Help
+          </a>
+          <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+            href="/about-us" tabindex="-1" aria-disabled="true">
+            About Us
+          </a> -->
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+              href="/logout" tabindex="-1" aria-disabled="true">
+              Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+
+    <div class="row content-mt ">
+      <div class="col mt-4 mx-2 my-3 ">
+
+        <div class="profile-set"
+          style="background-image: url('{{ ( userInfo.profile ) ? userInfo.profile :'../../assets/images/noimag.jpg' }}'); ">
+          <div class="d-flex flex-column justify-content-start">
+            <div class=""></div>
+            <div class="">
+              <p class="badge bg-dark text-left eighteen floating-badge "> I run
+
+                <span class="yellow-text text-capitalize" *ngIf="vehicleList.length>0">
+                  {{ vehicleList[0].vehicle_name }}
+
+
+                </span>
+              </p>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- col -->
+
+    </div>
+
+
+
+  </div>
+
+  <div class="container brown-box px-4 py-1 m-0">
+
+    <div class="row py-2 m-0">
+      <div class="col">
+        <h4 class="twenty-two mt-2 mb-1 py-0 ">
+          {{ userInfo.first_name }} {{ userInfo.last_name }}
+        </h4>
+
+        <p class="fifteen my-0 py-0 ">+91 {{ userInfo.phone }}</p>
+
+        <p class="fifteen my-0 py-0 text-muted">TOTAL EARN</p>
+        <h4 class="twenty-two">Rs.{{ totalAmount }}</h4>
+
+      </div>
+    </div>
+  </div>
+
+
+
+
+  <div class="container py-1 m-0">
+
+    <div class="row py-1 m-0">
+      <div class="col">
+        <div class="searchbox col-12 mt-2" *ngIf="campaignCount">
+          <ion-searchbar mode="md" style="padding: 0px  !important;" type="text" placeholder="Search campaign"
+            (ionChange)="getItems($event)" spellcheck="true" debounce="500">
+          </ion-searchbar>
+        </div>
+        <!----:- No job found section -:----->
+        <div class="text-center" *ngIf="!campaignCount">
+          <br>
+          <br>
+          <br>
+          <h2>
+            <span class="twenty-two yellow-text">Wait for the Campaign.
+            </span> <br>
+            No jobs assigned yet.
+          </h2>
+        </div>
+        <p></p>
+        <table class="table">
+
+          <tbody>
+            <tr *ngFor="let camp of jobsData; let i = index">
+
+              <td>
+                <h3 class="thirteen fw-bold m-0 p-0">{{ camp.name }}</h3>
+
+                <p class=" ten my-2 p-0" *ngIf='!camp.paid_date'>Not Pay</p>
+                <p class=" ten my-2 p-0" *ngIf='camp.paid_date'>Paid on: {{ camp.paid_date | date:'d/MM/y' }}</p>
+              </td>
+              <td>
+                <h5 class="eighteen  mt-2">Rs.{{ camp.amount }}</h5>
+              </td>
+
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Custom Refresher Content -->
+  <ion-refresher slot="fixed" (ionRefresh)="ionRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-dropdown" pullingText="Pull to refresh" refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+</ion-content>

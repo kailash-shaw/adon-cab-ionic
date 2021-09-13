@@ -1,0 +1,268 @@
+<ion-content style="overflow-x:hidden">
+
+
+  <div class="container-fluid ">
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white  shadow-sm fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#"><img src="../../assets/images/logo-black.png" alt="" class="img-fluid"></a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false"
+          aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse  bg-dark " id="navbarNavAltMarkup">
+          <div class="navbar-nav bg-dark text-white">
+            <a class="nav-link px-4 py-3 active yellow-background  text-white" aria-current="page">
+              <div class="d-flex justify-content-between">
+
+
+                <div class="d-flex justify-content-start mt-1">
+                  <div class="img">
+                    <img src="{{ ( userInfo.profile ) ? userInfo.profile :'../../assets/images/noimag-sm.jpg' }}" alt=""
+                      class="img-fluid">
+                    <!-- <img src="{{ ( userInfo.profile ) ? userInfo.profile :'../../assets/images/noimag-sm.jpg' }}" alt="" class="img-fluid"> -->
+                  </div>
+                  <div class=" mt-3 mx-3 text-dark">
+                    <h3 class="eighteen my-0 py-0">{{ userInfo.first_name }} {{ userInfo.last_name }}</h3>
+                    <p class="mb-0 fifteen text-muted">+91 {{ userInfo.phone }}</p>
+
+                  </div>
+                </div>
+
+                <div class="align-items-end " data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+
+                  <!-- <button type="button" class="rounded-circle btn-dark px-2 p-2" aria-label="Close"><i
+                      class="fas fa-times"></i></button> -->
+
+                  <button type="button" class="p-0 bg-transparent" aria-label="Close">
+                    <!-- <i class="fas fa-times"></i> -->
+
+                    <img src="../../assets/cross.png" alt="" />
+
+                  </button>
+                </div>
+              </div>
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/view-profile">
+              My Profile
+            </a>
+
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/earning">
+              My Earning
+            </a>
+
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/task-list">
+              Campaign List
+            </a>
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white "
+              href="/work-history">
+              Campaign History
+            </a>
+
+            <!-- <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+            href="/help" tabindex="-1" aria-disabled="true">
+            Help
+          </a>
+          <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+            href="/about-us" tabindex="-1" aria-disabled="true">
+            About Us
+          </a> -->
+            <a class="nav-link px-4 py-3 border-bottom border-muted border-1 text-uppercase text-white " disabled="true"
+              href="/logout" tabindex="-1" aria-disabled="true">
+              Logout
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+
+  </div>
+
+
+
+
+
+
+
+
+  <div class="mainframe2 content-mt">
+
+    <div *ngIf="fullData.length>0">
+
+      <ion-slides [options]="slideOpts">
+        <ion-slide *ngFor="let p of fullData; let i = index">
+          <div class="imgbox">
+            <div class="imgtop">
+              <div class="imgdelete" (click)="selectImage()">
+                <img *ngIf="p.image_path" src="{{ p.image_path }}" alt="" />
+                <img *ngIf="!p.image_path" src="../../assets/sample-profile.png" alt="" />
+              </div>
+            </div>
+
+
+
+            <div class="clear"></div>
+            <ion-grid fixed>
+              <ion-row>
+                <ion-col>
+                  <ion-item>
+                    <label class="text-success mt-3 mb-3" style="text-align: left; font-size: 12px;"
+                      *ngIf="loginErr.errStatus">
+                      {{ loginErr.msg }}
+                    </label>
+
+
+                  </ion-item>
+                  <ion-item>
+                    <ion-label position="floating">First Name</ion-label>
+                    <ion-input (ionChange)="updateOpt($event,i,'first_name')" value="{{ p.first_name }}" required>
+                    </ion-input>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label position="floating">Last Name</ion-label>
+                    <ion-input (ionChange)="updateOpt($event,i,'last_name')" value="{{ p.last_name }}" required>
+                    </ion-input>
+                  </ion-item>
+
+                  <!-- <ion-item>
+                    <ion-label position="floating">Phone Number</ion-label>
+                    <ion-input type="number" readonly disabled (ionChange)="updateOpt($event,i,'phone')"
+                      value="{{ p.phone }}" required>
+                    </ion-input>
+                  </ion-item> -->
+                  <ion-item>
+                    <ion-label position="floating">Area</ion-label>
+                    <ion-textarea rows="4" cols="15" (ionChange)="updateOpt($event,i,'address')" value="{{ p.address }}"
+                      required>
+                    </ion-textarea>
+                  </ion-item>
+
+
+                  <ion-item>
+                    <ion-label position="floating">District</ion-label>
+                    <ion-select value="{{ p.district }}" interface="popover"
+                      (ionChange)="updateOpt($event,i,'district')" value="{{ p.district }}" name="district"
+                      id="district">
+                      <!-- <ion-select-option value="-1">All</ion-select-option>
+                      <ion-select-option value="a">A</ion-select-option>
+                      <ion-select-option value="b">B</ion-select-option>
+                      <ion-select-option value="c">C</ion-select-option> -->
+
+                      <ion-select-option value="Alipurduar">Alipurduar</ion-select-option>
+                      <ion-select-option value="Bankura">Bankura</ion-select-option>
+                      <ion-select-option value="Birbhum">Birbhum</ion-select-option>
+                      <ion-select-option value="Cooch Behar">Cooch Behar</ion-select-option>
+                      <ion-select-option value="Dakshin Dinajpur">Dakshin Dinajpur</ion-select-option>
+                      <ion-select-option value="Darjeeling">Darjeeling</ion-select-option>
+                      <ion-select-option value="Hooghly">Hooghly</ion-select-option>
+                      <ion-select-option value="Howrah">Howrah</ion-select-option>
+                      <ion-select-option value="Jalpaiguri">Jalpaiguri</ion-select-option>
+                      <ion-select-option value="Jhargram">Jhargram</ion-select-option>
+                      <ion-select-option value="Kalimpong">Kalimpong</ion-select-option>
+                      <ion-select-option value="Kolkata">Kolkata</ion-select-option>
+                      <ion-select-option value="Maldah">Maldah</ion-select-option>
+                      <ion-select-option value="Murshidabad">Murshidabad</ion-select-option>
+                      <ion-select-option value="Nadia">Nadia</ion-select-option>
+                      <ion-select-option value="North 24 Parganas">North 24 Parganas</ion-select-option>
+                      <ion-select-option value="Paschim Medinipur">Paschim Medinipur</ion-select-option>
+                      <ion-select-option value="Paschim Bardhaman">Paschim Bardhaman</ion-select-option>
+                      <ion-select-option value="Purba Bardhaman">Purba Bardhaman</ion-select-option>
+                      <ion-select-option value="Purba Medinipur">Purba Medinipur</ion-select-option>
+                      <ion-select-option value="Purulia">Purulia</ion-select-option>
+                      <ion-select-option value="South 24 Parganas">South 24 Parganas</ion-select-option>
+                      <ion-select-option value="Uttar Dinajpur">Uttar Dinajpur</ion-select-option>
+
+
+                    </ion-select>
+
+                    <!-- <select class=" form-control rounded-pill p-2 px-3 mt-4" id="district" placeholder="district"
+                      (ionChange)="updateOpt($event,i,'district')" value="{{ p.district }}" name="district"
+                      id="district" required>
+
+                     
+                    </select> -->
+
+
+
+                  </ion-item>
+
+
+                  <ion-item>
+                    <ion-label position="floating">Pincode</ion-label>
+                    <ion-input (ionChange)="updateOpt($event,i,'pincode')" value="{{ p.pincode }}" required>
+                    </ion-input>
+                  </ion-item>
+
+
+                  <ion-item>
+                    <label class="text-muted">Account Info</label>
+
+                  </ion-item>
+                  <ion-item>
+                    <ion-label position="floating">Bank Account Number</ion-label>
+                    <ion-input (ionChange)="updateOpt($event,i,'account_number')" value="{{ p.account_number }}"
+                      required>
+                    </ion-input>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label position="floating">Bank Account Holder Name</ion-label>
+                    <ion-input (ionChange)="updateOpt($event,i,'account_holder_name')"
+                      value="{{ p.account_holder_name }}" required>
+                    </ion-input>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label position="floating">Bank Name</ion-label>
+                    <ion-input (ionChange)="updateOpt($event,i,'bank_name')" value="{{ p.bank_name }}" required>
+                    </ion-input>
+                  </ion-item>
+                  <ion-item>
+                    <ion-label position="floating">IFSC Code</ion-label>
+                    <ion-input (ionChange)="updateOpt($event,i,'ifsc_code')" value="{{ p.ifsc_code }}" required>
+                    </ion-input>
+                  </ion-item>
+
+                </ion-col>
+
+              </ion-row>
+            </ion-grid>
+
+
+          </div>
+
+        </ion-slide>
+      </ion-slides>
+
+      <ion-row class="p-5">
+        <!-- <ion-col size="4" offset="1">
+          <div class="cancelButtonwrap">
+            <ion-button type="submit" [routerLink]="['/task-list']" class="">Cancel</ion-button>
+          </div> -->
+        <!-- </ion-col> -->
+        <ion-col size="12">
+
+
+          <!-- <div class="d-grid gap-2 mt-4 text-center upload-top-padding">
+            <button type="submit" class="btn btn-dark text-white text-uppercase fw-bold rounded-pill mt-4 p-2"
+              [disabled]="validateSubmitBtn" (click)="startUpload()">Upload
+              Profile
+            </button>
+          </div> -->
+
+
+
+          <div class="buttonwrap">
+            <ion-button type="submit" (click)="startUpload()">Update</ion-button>
+          </div>
+        </ion-col>
+      </ion-row>
+
+    </div>
+
+  </div>
+
+</ion-content>

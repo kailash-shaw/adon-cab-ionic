@@ -1,0 +1,114 @@
+<ion-content style="overflow-x:hidden">
+
+
+
+  <div class="container-fluid mt-4">
+    <div class="row mt-4">
+      <div class="col mb-4 mx-2 text-center">
+        <img class="img-fluid logo" src="../../assets/images/logo 1.png" alt="">
+        <p class=" text-uppercase big-heading my-4  mb-4">Add your vehicle</p>
+        <p class=" text-uppercase big-heading my-4  mb-4">and earn</p>
+        <p class="text-white  twenty text-center"> Sign In</p>
+
+        <ion-label color="{{loginErr.color}}" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+        <!-- form -->
+        <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+          <div class="mb-0 mt-2">
+            <input type="number" class=" form-control rounded-pill p-2 px-3" id="number" placeholder="Enter OTP"
+              formControlName="otp1">
+
+            <!-- <ion-input required="true" maxLength="4" type="number" formControlName="otp1"
+              class=" form-control rounded-pill" placeholder="Enter OTP">
+            </ion-input> -->
+
+            <div class="validation-errors">
+              <ng-container *ngFor="let validation of validationMessages.otp1">
+                <div class="error-message" *ngIf="validationsForm.get('otp1').hasError(validation.type) && (validationsForm.get('otp1').dirty ||
+              validationsForm.get('otp1').touched)">
+                  <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+                  <ion-label color="danger"> {{ validation.message }}</ion-label>
+                </div>
+              </ng-container>
+            </div>
+
+
+            <div class="form-under-text d-flex justify-content-between mx-2 mt-1 mb-1">
+              <p class=""> OTP will expire in 5 mins</p>
+              <p class=""> <a (click)="resendOTP();" class="text-dark"> Resend OTP</a> </p>
+
+            </div>
+          </div>
+          <div class="d-grid gap-2 mt-4">
+            <button type="submit" [disabled]="!validationsForm.valid"
+              class="btn btn-dark text-white text-uppercase fw-bold rounded-pill p-2">Submit</button>
+
+
+            <!-- <ion-button type="submit" [disabled]="!validationsForm.valid"
+              class="btn btn-dark text-white text-uppercase fw-bold rounded-pill">Submit</ion-button> -->
+          </div>
+        </form>
+
+
+
+
+
+        <!-- <form class="passwordform" [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+          <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+          <div class="fullwidth pagetitle">Enter <span class="redtxt">4 digit</span> password</div>
+          <div class="fullwidth pagesubtitle">Remember this password to login</div>
+
+
+
+
+          <div class="passfrmfld">
+            <ion-input placeholder="*" class="x" #otp1 required="true" maxLength="1" type="number"
+              (keyup)="otpController($event,otp2,'')" formControlName="otp1">
+            </ion-input>
+
+          </div>
+          <div class="passfrmfld">
+            <ion-input placeholder="*" class="x" #otp2 required="true" maxLength="1" type="number"
+              (keyup)="otpController($event,otp3,otp1)" formControlName="otp2">
+            </ion-input>
+          </div>
+          <div class="passfrmfld">
+            <ion-input placeholder="*" class="x" #otp3 required="true" maxLength="1" type="number"
+              (keyup)="otpController($event,otp4,otp2)" formControlName="otp3">
+            </ion-input>
+          </div>
+          <div class="passfrmfld">
+            <ion-input placeholder="*" class="x" #otp4 required="true" maxLength="1" type="number"
+              (keyup)="otpController($event,'',otp3)" formControlName="otp4">
+            </ion-input>
+          </div>
+
+
+          <div class="buttonwrap">
+            <ion-button type="submit" [disabled]="!validationsForm.valid">Submit</ion-button>
+          </div>
+        </form> -->
+
+
+
+
+
+        <div>
+
+        </div>
+      </div>
+      <!-- col -->
+
+    </div>
+  </div>
+
+  <div class="container   p-0 m-0">
+
+    <div class="row p-0 m-0">
+      <div class="col-2"></div>
+      <div class="col-10  px-0 mx-0">
+        <img class="img-fluid  float-end w-100  p-0 m-0" src="../../assets/images/driver 3.png" alt="">
+
+      </div>
+    </div>
+  </div>
+</ion-content>

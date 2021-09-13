@@ -1,0 +1,13 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:host {
+  --ion-background-color: #fdb813 !important;
+}
+.validation-errors {
+  font-size: 13px;
+  color: #5d0000;
+}
